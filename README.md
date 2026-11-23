@@ -1,13 +1,13 @@
 # GSC Wizard for AI Agents & Assistants
 
-Bring your Google Search Console, Bing Webmaster, GA4, Merchant Center and Yandex Webmaster data into Claude Code, OpenClaw, Cursor, Gemini CLI and other MCP clients. This repository connects your agent to the [GSC Wizard](https://www.gscwizard.com) MCP server (130+ SEO analytics tools) and bundles 34 guided skills for the workflows SEO professionals run most.
+Bring your Google Search Console, Bing Webmaster, GA4, Merchant Center, Google Ads and Yandex Webmaster data into Claude Code, OpenClaw, Cursor, Gemini CLI and other MCP clients. This repository connects your agent to the [GSC Wizard](https://www.gscwizard.com) MCP server (150+ SEO and Google Ads analytics tools) and bundles 38 guided skills for the workflows SEO professionals run most.
 
 The server does the statistics itself (anomaly detection, change points, decay, cannibalization, forecasts, migration health) and returns finished results, so the model explains a result instead of computing trends over whatever raw rows fit in its context window. Every skill also requires every figure it reports to name the tool and date range it came from.
 
 ## What you get
 
-- **130+ MCP tools**: search analytics (queries, pages, countries, devices), ranking changes, anomaly and change-point detection, content decay, keyword cannibalization, CTR-curve analysis, opportunity scoring, topic clusters, content groups, URL inspection and indexing tracking, sitemaps, IndexNow, Core Web Vitals, SEO experiments, migration comparisons, traffic forecasting, Bing Webmaster stats, Yandex Webmaster stats, GA4 reports (including traffic referred by AI assistants), Merchant Center listings, pricing and feed audits, annotations, shared client reports and more.
-- **34 guided skills** that orchestrate those tools end to end. Each one resolves the property, picks lag-safe date windows, calls the right tools with the right arguments, interprets the result and ends with a prioritized list of actions.
+- **150+ MCP tools**: search analytics (queries, pages, countries, devices), ranking changes, anomaly and change-point detection, content decay, keyword cannibalization, CTR-curve analysis, opportunity scoring, topic clusters, content groups, URL inspection and indexing tracking, sitemaps, IndexNow, Core Web Vitals, SEO experiments, migration comparisons, traffic forecasting, Bing Webmaster stats, Yandex Webmaster stats, GA4 reports (including traffic referred by AI assistants), Merchant Center listings, pricing and feed audits, Google Ads reports joined with organic search (read-only), annotations, shared client reports and more.
+- **38 guided skills** that orchestrate those tools end to end. Each one resolves the property, picks lag-safe date windows, calls the right tools with the right arguments, interprets the result and ends with a prioritized list of actions.
 
 ### Diagnose and report
 
@@ -72,6 +72,17 @@ The server does the statistics itself (anomaly detection, change points, decay, 
 | :---- | :----------- |
 | `/seo-gsc-wizard:merchant-center-health` | Account issues, feed processing and the products that are not eligible |
 | `/seo-gsc-wizard:shopping-performance` | Free-listing performance, price position, best sellers and competitor visibility |
+
+### Google Ads
+
+These read the Google Ads accounts linked to a property in GSC Wizard. They never change anything in Google Ads: each one ends with changes for you to make there.
+
+| Skill | What it does |
+| :---- | :----------- |
+| `/seo-gsc-wizard:google-ads-audit` | Link an account if needed, then the health score, setup checks and a fix list ranked by spend |
+| `/seo-gsc-wizard:paid-vs-organic` | Brand bidding, the spend organic would likely replace and the terms SEO should take over |
+| `/seo-gsc-wizard:ads-search-terms` | Wasted search terms and n-grams, turned into a negative keyword list to add in Google Ads |
+| `/seo-gsc-wizard:ads-product-matrix` | Shopping and Performance Max products sorted into heroes, villains and zombies against target ROAS |
 
 Claude also invokes these skills automatically when your request matches, so "why is my site losing traffic?" works without remembering a command name. The command names above are Claude Code's; in other agents each skill goes by its folder name (`site-audit`, `weekly-report`, ...). Every skill is a plain `SKILL.md` you can read before running it; there are no scripts in the skill folders.
 

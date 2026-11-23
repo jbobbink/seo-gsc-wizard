@@ -2,6 +2,11 @@
 
 Users of the Claude Code plugin, the Cursor plugin and the Gemini CLI extension only receive changes when the `version` in all three manifests is bumped, so every entry here corresponds to one bump.
 
+## 1.2.0 (2026-11-23)
+
+- Four Google Ads skills, for the Google Ads tools that opened to every GSC Wizard account on 2026-11-22: google-ads-audit (linking, health score, setup checks, fix list by spend), paid-vs-organic (brand bidding, replaceable spend, SEO priorities from paid data), ads-search-terms (negative keyword list from terms and n-grams) and ads-product-matrix (Shopping and Performance Max products against target ROAS). All 16 Google Ads tools are now referenced by a skill. The tools only read Google Ads, so every skill ends with changes for the user to make there.
+- README and manifest descriptions mention Google Ads.
+
 ## 1.1.3 (2026-11-09)
 
 - Every skill description is now a single-quoted YAML string. 24 of the 34 had a plain description containing ": ", which strict YAML parsers reject; the skills CLI (`npx skills add`, which also feeds the skills.sh directory) skipped those files without a message, so only 10 skills installed through it. Wording is unchanged.
