@@ -127,17 +127,9 @@ git clone https://github.com/jbobbink/seo-gsc-wizard
 cp -r seo-gsc-wizard/skills/* ~/.openclaw/workspace/skills/
 ```
 
-**1. Create a read-only API key.** In GSC Wizard, go to [Account → API keys](https://tool.gscwizard.com/account/api-keys), create a key and leave the scope on **Read only**. The key is shown once, so copy it straight away. A read-only key is refused by every tool that changes something before that tool runs, so even a prompt-injected agent cannot submit, delete or edit anything.
+**Connect the server.** Connecting OpenClaw to `https://mcp.gscwizard.com/mcp` (the `mcp.servers` entry, the `streamable-http` transport and a read-only connection) is described step by step on the [OpenClaw setup page](https://www.gscwizard.com/openclaw-continuous-seo-analysis.html).
 
-**2. Add the server.** Register `https://mcp.gscwizard.com/mcp` under `mcp.servers` in `~/.openclaw/openclaw.json` with the `streamable-http` transport and the key you just created, then check the connection:
-
-```
-openclaw mcp doctor gsc-wizard --probe
-```
-
-The exact `openclaw.json` entry, the two settings most guides get wrong (the key is `mcp.servers`, not `mcpServers`, and `transport` has to be set because without it OpenClaw uses SSE while this server only speaks Streamable HTTP), and how to keep the key in OpenClaw's secrets store instead of the config file are on the [OpenClaw setup page](https://www.gscwizard.com/openclaw-continuous-seo-analysis.html).
-
-**3. Schedule a skill** (optional). For example, a weekly report posted to Slack every Monday:
+**Schedule a skill** (optional). For example, a weekly report posted to Slack every Monday:
 
 ```
 openclaw automations create "10 8 * * 1" \
@@ -149,9 +141,9 @@ openclaw automations create "10 8 * * 1" \
 
 Use `--session isolated` rather than Heartbeat: Heartbeat runs every 30 minutes by default and Search Console data does not change that often. `HEARTBEAT.md` is no longer read, so do not build on it. For a daily check, schedule `anomaly-check` on weekdays: it replies with one line when nothing happened and only expands when a spike, a drop or a sustained level shift needs a human. An agent that posts a wall of green every morning gets muted.
 
-**With a read-only key:** every skill runs. The steps that write are refused and the skill says so and continues: IndexNow and sitemap submission, tracker changes, content group edits, branded keywords, annotations, shared reports and redirect mappings. `indexing-health` inspects URLs one by one with `inspect_url` when the batch inspection tool is refused. If you want the write steps, create a separate read & write key for an attended agent rather than widening the scheduled one.
+**On a read-only connection** every skill runs. The steps that write are refused and the skill says so and continues: IndexNow and sitemap submission, tracker changes, content group edits, branded keywords, annotations, shared reports and redirect mappings. `indexing-health` inspects URLs one by one with `inspect_url` when the batch inspection tool is refused.
 
-**Security:** keep browser and `web_fetch` tools away from the agent that holds the key, and read any SEO skill before you install it, from this repository or from ClawHub.
+Read any SEO skill before you install it, from this repository or from ClawHub.
 
 ## Example prompts
 
@@ -180,7 +172,7 @@ Every skill is checked against the server's real tool registry before a release:
 
 ## Privacy and security
 
-The plugin talks to `https://mcp.gscwizard.com` over OAuth 2.1; no API keys or credentials live in this repository. Claude Code, Cursor and Gemini CLI store and refresh the OAuth tokens themselves; with OpenClaw you hold a GSC Wizard API key, which you can revoke at any time under Account → API keys. The server reads your Search Console, Bing, Yandex, GA4 and Merchant Center data through the accounts you connected to GSC Wizard, scoped to your user; nothing is collected from your local agent setup. See the [privacy policy](https://www.gscwizard.com/privacy.html).
+The plugin talks to `https://mcp.gscwizard.com` over OAuth 2.1; no API keys or credentials live in this repository. Claude Code, Cursor and Gemini CLI store and refresh the OAuth tokens themselves. The server reads your Search Console, Bing, Yandex, GA4 and Merchant Center data through the accounts you connected to GSC Wizard, scoped to your user; nothing is collected from your local agent setup. See the [privacy policy](https://www.gscwizard.com/privacy.html).
 
 ## Development
 

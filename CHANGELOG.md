@@ -2,6 +2,10 @@
 
 Users of the Claude Code plugin, the Cursor plugin and the Gemini CLI extension only receive changes when the `version` in all three manifests is bumped, so every entry here corresponds to one bump.
 
+## 1.2.1 (2026-11-23)
+
+- README: the OpenClaw connection steps now live only on the [OpenClaw setup page](https://www.gscwizard.com/openclaw-continuous-seo-analysis.html). The README keeps the skill install and scheduling example. Skills and manifests are unchanged.
+
 ## 1.2.0 (2026-11-23)
 
 - Four Google Ads skills, for the Google Ads tools that opened to every GSC Wizard account on 2026-11-22: google-ads-audit (linking, health score, setup checks, fix list by spend), paid-vs-organic (brand bidding, replaceable spend, SEO priorities from paid data), ads-search-terms (negative keyword list from terms and n-grams) and ads-product-matrix (Shopping and Performance Max products against target ROAS). All 16 Google Ads tools are now referenced by a skill. The tools only read Google Ads, so every skill ends with changes for the user to make there.
