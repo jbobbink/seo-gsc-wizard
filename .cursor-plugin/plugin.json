@@ -1,7 +1,7 @@
 {
   "name": "seo-gsc-wizard",
   "displayName": "SEO GSC Wizard",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Analyze your Google Search Console, Bing, GA4, Merchant Center, Google Ads and Yandex data in Cursor. 38 guided SEO skills: site audits, traffic-drop diagnosis, content decay, cannibalization, quick wins, CTR rewrites, indexing, migrations, forecasts, shopping feeds, Google Ads audits and client reports.",
   "author": {
     "name": "GSC Wizard",

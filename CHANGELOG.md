@@ -1,6 +1,10 @@
 # Changelog
 
-Users of the Claude Code plugin, the Cursor plugin and the Gemini CLI extension only receive changes when the `version` in all three manifests is bumped, so every entry here corresponds to one bump.
+Users of the Claude Code plugin, the Cursor plugin, the Gemini CLI extension and the Antigravity plugin only receive changes when the `version` in all four manifests is bumped, so every entry here corresponds to one bump.
+
+## 1.3.0 (2026-11-28)
+
+- Antigravity plugin: `.antigravity-plugin/plugin.json` and `mcp_config.json` make this repository an Antigravity plugin (`agy plugin install https://github.com/jbobbink/seo-gsc-wizard`), with the same 38 skills and the remote server. Sign-in is OAuth: Antigravity identifies itself with its published client metadata document, which the GSC Wizard authorization server accepts, so nothing has to be configured. New uncropped logo `assets/logo.png` for its marketplace card.
 
 ## 1.2.1 (2026-11-23)
 
