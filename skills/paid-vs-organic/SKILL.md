@@ -16,7 +16,7 @@ Put the Google Ads search spend next to the property's organic results and answe
 ## Step 2: Check the Ads link and the brand keywords
 
 1. Call `get_google_ads_setup`. When `linked` is false, follow Step 2 of the google-ads-audit skill to connect and link an account, then continue. Report `historyGaps` and `accessLostAt` when set.
-2. Brand terms come from the property's branded keywords. The Ads tools return how many there are (`brandKeywords` or `brand`). When there are none, every term counts as non-brand: say so, and offer to add the brand names with `update_site` (ask before writing). Read `get_branded_performance` for the organic branded click share, and check its top branded queries: a generic word saved as a branded keyword (a category name, for example) moves generic spend into the brand figures, so flag any you see.
+2. Brand terms come from the property's branded keywords, and the Ads tools report how many the property has. When it has none, every term counts as non-brand: say so, and offer to add the brand names with `update_site` (ask before writing). Read `get_branded_performance` for the organic branded click share, and check its top branded queries: a generic word saved as a branded keyword (a category name, for example) moves generic spend into the brand figures, so flag any you see.
 
 ## Step 3: Set the date range
 
@@ -27,7 +27,7 @@ Default to the last 28 settled days, which the tools use when the dates are omit
 1. `get_replaceable_spend` (limit 25): every paid search term joined to the same query in Search Console, its cost weighted by the share of ad clicks that are not incremental at that organic position. The weights are a research prior, Google's 2012 meta-analysis of 390 search ad pause studies: about 50% of ad clicks are incremental at organic position 1, 82% at positions 2 to 4, 96% at 5 to 10, and 99% to 100% with no organic result on page one. Report the totals, the brand and non-brand split and the four position buckets. Run it again with brand "brand" when the brand side needs its own term list.
 2. `get_paid_vs_organic` (limit 25, segment "all"): the segments with their cost and clicks. both_top3 is paid spend where the site already ranks top 3 (the candidates for a pause test, brand first); both_4_20 is the SEO priority list, terms paid proves convert while organic sits on page one or two; paid_only is a content gap; organic_not_read means Search Console was read up to its row cap and the term may rank past it, so never count those as gaps. Run it again with segment "both_4_20" (limit 30) for the priority list itself.
 3. `get_google_ads_landing_pages` with `noOrganicOnly` true (limit 20): pages that receive paid clicks and have no organic impressions in the range.
-4. `get_search_scorecard` (limit 20): one row per landing page with Ads, Search Console and GA4 figures. Its filter "paid_converts_worse" finds pages whose paid visitors convert far below their organic ones, tested with a false discovery rate. GA4 is read live from the property's own quota; pass `ga4` false when the user does not use GA4 or asks for Ads and Search Console only.
+4. `get_search_scorecard` (limit 20): one row per landing page with Ads, Search Console and GA4 figures. Its filter "paid_converts_worse" finds pages whose paid visitors convert far below their organic ones, tested with a false discovery rate. Pass `ga4` false when the user does not use GA4 or asks for Ads and Search Console only.
 
 ## Step 5: Interpret honestly
 
