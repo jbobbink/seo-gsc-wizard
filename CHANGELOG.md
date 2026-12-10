@@ -2,13 +2,17 @@
 
 Users of the Claude Code plugin, the Cursor plugin, the Gemini CLI extension and the Antigravity plugin only receive changes when the `version` in all four manifests is bumped, so every entry here corresponds to one bump.
 
+## 1.3.2 (2026-12-10)
+
+- Claude plugin directory: the listing icon moves to `.claude-plugin/`, where the directory expects it; the Cursor manifest points at the same file. Image file names are no longer written out in this changelog.
+
 ## 1.3.1 (2026-12-10)
 
-- Claude plugin directory: `assets/logo.svg` removed (the directory accepts SVG only from Verified organizations; the PNG logos stay), and two sentences in the paid-vs-organic skill reworded so they no longer read as handling a credential. No change to what the skills do.
+- Claude plugin directory: the SVG logo removed (the directory accepts SVG only from Verified organizations; the PNG logos stay), and two sentences in the paid-vs-organic skill reworded so they no longer read as handling a credential. No change to what the skills do.
 
 ## 1.3.0 (2026-11-28)
 
-- Antigravity plugin: `.antigravity-plugin/plugin.json` and `mcp_config.json` make this repository an Antigravity plugin (`agy plugin install https://github.com/jbobbink/seo-gsc-wizard`), with the same 38 skills and the remote server. Sign-in is OAuth: Antigravity identifies itself with its published client metadata document, which the GSC Wizard authorization server accepts, so nothing has to be configured. New uncropped logo `assets/logo.png` for its marketplace card.
+- Antigravity plugin: `.antigravity-plugin/plugin.json` and `mcp_config.json` make this repository an Antigravity plugin (`agy plugin install https://github.com/jbobbink/seo-gsc-wizard`), with the same 38 skills and the remote server. Sign-in is OAuth: Antigravity identifies itself with its published client metadata document, which the GSC Wizard authorization server accepts, so nothing has to be configured. New uncropped logo for its marketplace card.
 
 ## 1.2.1 (2026-11-23)
 
