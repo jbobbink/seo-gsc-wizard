@@ -116,6 +116,7 @@ The same repository works as a plugin or extension elsewhere; all of them connec
 - **Cursor:** install from the Cursor marketplace, or point Cursor at this repository (manifest in `.cursor-plugin/`, server in `mcp.json`).
 - **Gemini CLI:** `gemini extensions install https://github.com/jbobbink/seo-gsc-wizard`, then `/mcp auth gsc-wizard` if the browser does not open on first use.
 - **Antigravity (CLI and app):** `agy plugin install https://github.com/jbobbink/seo-gsc-wizard` (manifest in `.antigravity-plugin/`, server in `mcp_config.json`). Antigravity opens the GSC Wizard sign-in when the server first connects. Existing Gemini CLI users can also run `agy plugin import gemini`.
+- **Kiro:** [Add to Kiro](https://kiro.dev/launch/mcp/add?name=gsc-wizard&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.gscwizard.com%2Fmcp%22%7D), or add `{"mcpServers": {"gsc-wizard": {"url": "https://mcp.gscwizard.com/mcp"}}}` to `.kiro/settings/mcp.json`. Kiro opens the GSC Wizard sign-in when the server first connects.
 - **Cline and other MCP clients:** add the remote server URL above; see [llms-install.md](llms-install.md).
 - **Skills only, any agent:** `npx skills add jbobbink/seo-gsc-wizard` installs the skills into Claude Code, Cursor, Codex and the other agents the [skills CLI](https://skills.sh) supports. It installs no MCP server, so add `https://mcp.gscwizard.com/mcp` to the agent as well. The provider-neutral copies also install from the website: `npx skills add https://www.gscwizard.com`.
 
@@ -174,6 +175,10 @@ Every skill is checked against the server's real tool registry before a release:
 ## Privacy and security
 
 The plugin talks to `https://mcp.gscwizard.com` over OAuth 2.1; no API keys or credentials live in this repository. Claude Code, Cursor, Gemini CLI and Antigravity store and refresh the OAuth tokens themselves. The server reads your Search Console, Bing, Yandex, GA4 and Merchant Center data through the accounts you connected to GSC Wizard, scoped to your user; nothing is collected from your local agent setup. See the [privacy policy](https://www.gscwizard.com/privacy.html).
+
+## Support
+
+Questions, bugs or feature requests: email info@gscwizard.com or use the [feedback form](https://www.gscwizard.com/feedback.html). Documentation: [www.gscwizard.com/docs/mcp-and-chatgpt.html](https://www.gscwizard.com/docs/mcp-and-chatgpt.html).
 
 ## Development
 
